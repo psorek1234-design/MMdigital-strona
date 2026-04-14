@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MM Digital — Premium Web Design i automatyzacja AI</title>
+<meta name="description" content="Tworzymy nowoczesne strony internetowe, wdrażamy automatyzacje AI oraz prowadzimy kampanie Meta i Google Ads dla firm nastawionych na wzrost.">
+<script>
+(() => {
+  const DEFAULT_LANGUAGE = 'pl';
+  const STORAGE_KEY = 'mm-digital-language';
+  const LEGACY_STORAGE_KEY = 'language';
+  const SUPPORTED_LANGUAGES = ['pl', 'en'];
+  const META = {
+    pl: {
+      title: 'MM Digital — Premium Web Design i automatyzacja AI',
+      description: 'Projektujemy dopracowane strony internetowe, wdrażamy automatyzacje AI i prowadzimy kampanie Meta oraz Google Ads dla firm nastawionych na wzrost.',
+    },
+    en: {
+      title: 'MM Digital — Premium Web Design & AI Automation',
+      description: 'We design refined websites, implement AI automation, and run Meta and Google Ads campaigns for growth-focused companies.',
+    },
+  };
+
+  let lang = DEFAULT_LANGUAGE;
+
+  try {
+    const storedLanguage = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (SUPPORTED_LANGUAGES.includes(storedLanguage)) {
+      lang = storedLanguage;
+    }
+  } catch (error) {
+    lang = DEFAULT_LANGUAGE;
+  }
+
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dataset.language = lang;
+  root.dataset.i18nReady = lang === DEFAULT_LANGUAGE ? 'true' : 'false';
+  window.__MM_INITIAL_LANGUAGE__ = lang;
+
+  document.title = META[lang].title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', META[lang].description);
+})();
+</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        body: ["Plus Jakarta Sans", "sans-serif"],
+        display: ["Syne", "sans-serif"],
+        mono: ["Space Mono", "monospace"],
+      },
+      colors: {
+        "off-white": "#fafaf9",
+        "glow-blue": "#00d4ff",
+        "glow-purple": "#a78bfa",
+        "accent-cyan": "#06b6d4",
+      },
+      backdropBlur: {
+        xs: "2px",
+      },
+    },
+  },
+};
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg-0: #020508;
+    --bg-1: #05111a;
+    --bg-2: #020914;
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-strong: rgba(255, 255, 255, 0.09);
+    --line-soft: rgba(255, 255, 255, 0.08);
+    --line-accent: rgba(0, 212, 255, 0.24);
+    --text-primary: rgba(255, 255, 255, 0.96);
+    --text-secondary: rgba(255, 255, 255, 0.76);
+    --text-muted: rgba(255, 255, 255, 0.54);
+    --glow-cyan: rgba(0, 212, 255, 0.2);
+    --glow-violet: rgba(167, 139, 250, 0.14);
+    --pointer-x: 50%;
+    --pointer-y: 16%;
+    --scroll-progress: 0%;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html[data-i18n-ready="false"] body {
+    opacity: 0;
+  }
+
+  html[data-i18n-ready="true"] body {
+    opacity: 1;
+    transition: opacity 0.18s ease-out;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at top, rgba(0, 212, 255, 0.08), transparent 28%),
+      radial-gradient(circle at 80% 12%, rgba(167, 139, 250, 0.07), transparent 24%),
+      linear-gradient(180deg, var(--bg-2) 0%, var(--bg-0) 48%, #000 100%);
+    color: #fff;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.045) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.03) 0.5px, transparent 0.5px);
+    background-size: 180px 180px, 240px 240px;
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: -2;
+  }
+
+  a,
+  button {
+    transition:
+      color 0.28s ease,
+      background-color 0.28s ease,
+      border-color 0.28s ease,
+      box-shadow 0.28s ease,
+      transform 0.28s ease,
+      opacity 0.28s ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(0, 212, 255, 0.85), rgba(167, 139, 250, 0.5));
+    border-radius: 999px;
+  }
+
+  .top-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .top-progress span {
+    display: block;
+    height: 100%;
+    width: var(--scroll-progress);
+    background: linear-gradient(90deg, rgba(0, 212, 255, 0.82), rgba(255, 255, 255, 0.92), rgba(0, 212, 255, 0.62));
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.24);
+    transform-origin: left center;
+  }
+
+  .hero-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      linear-gradient(135deg, rgba(7, 16, 25, 0.92) 0%, rgba(0, 0, 0, 0.92) 42%, rgba(4, 18, 28, 0.95) 100%);
+  }
+
+  .hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    background:
+      radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(0, 212, 255, 0.18), transparent 22%),
+      radial-gradient(circle at calc(var(--pointer-x) + 18%) calc(var(--pointer-y) + 12%), rgba(167, 139, 250, 0.11), transparent 26%),
+      radial-gradient(circle at 18% 16%, rgba(70, 201, 255, 0.12), transparent 20%);
+    filter: blur(24px);
+    opacity: 0.95;
+    transform: translateZ(0);
+  }
+
+  .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 140px 140px;
+    opacity: 0.07;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 82%);
+  }
+
+  .hero-bg canvas {
+    position: absolute;
+    inset: 0;
+    opacity: 0.28;
+  }
+
+  .noise-layer {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.06) 0.6px, transparent 0.7px),
+      radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.05) 0.6px, transparent 0.7px),
+      radial-gradient(circle at 35% 80%, rgba(255, 255, 255, 0.03) 0.6px, transparent 0.7px);
+    background-size: 180px 180px;
+    opacity: 0.15;
+    mix-blend-mode: soft-light;
+  }
+
+  .glow-mesh {
+    position: absolute;
+    width: 28rem;
+    height: 28rem;
+    border-radius: 999px;
+    filter: blur(96px);
+    opacity: 0.1;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: auroraFloat 18s ease-in-out infinite;
+  }
+
+  .glow-mesh-blue {
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.9), transparent 70%);
+  }
+
+  .glow-mesh-purple {
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.85), transparent 72%);
+    animation-delay: -6s;
+  }
+
+  .glow-mesh-cyan {
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.82), transparent 70%);
+    animation-delay: -12s;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 6vw;
+  }
+
+  .space-lg {
+    padding: 120px 0;
+  }
+
+  .space-md {
+    padding: 84px 0;
+  }
+
+  .space-sm {
+    padding: 48px 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--text-primary);
+  }
+
+  h1 {
+    font-family: "Syne", sans-serif;
+    font-size: clamp(2.7rem, 8vw, 5.75rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(220, 235, 242, 0.82) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h2 {
+    font-family: "Syne", sans-serif;
+    font-size: clamp(1.9rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: "Syne", sans-serif;
+    font-size: clamp(1.2rem, 2.8vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+
+  .text-sm {
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+  }
+
+  .text-lg {
+    font-size: 1.125rem;
+  }
+
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(196, 240, 247, 0.72);
+  }
+
+  .section-kicker::before {
+    content: "";
+    width: 2.8rem;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0, 212, 255, 0.8), transparent);
+  }
+
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 7rem auto auto 0;
+    width: min(40rem, 60vw);
+    height: min(40rem, 60vw);
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.1), transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .micro-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+    color: rgba(255, 255, 255, 0.74);
+    font-family: "Space Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(14px);
+  }
+
+  .micro-pill::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: rgba(0, 212, 255, 0.88);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .btn-primary::before,
+  .btn-secondary::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    color: #031218;
+    background: linear-gradient(135deg, rgba(222, 248, 255, 0.98), rgba(0, 212, 255, 0.9));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 12px 34px rgba(0, 212, 255, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .btn-primary::before {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 65%);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 20px 42px rgba(0, 212, 255, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .btn-primary:hover::before,
+  .btn-secondary:hover::before {
+    opacity: 1;
+  }
+
+  .btn-secondary {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+  }
+
+  .btn-secondary::before {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.18), transparent 68%);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(0, 212, 255, 0.32);
+    background: rgba(0, 212, 255, 0.08);
+    box-shadow: 0 16px 36px rgba(0, 212, 255, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .magnetic-btn {
+    will-change: transform;
+  }
+
+  .premium-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 32px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+      rgba(5, 11, 17, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 18px 48px rgba(0, 0, 0, 0.16);
+    backdrop-filter: blur(14px);
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .premium-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.12), transparent 30%, transparent 70%, rgba(0, 212, 255, 0.08));
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .premium-card::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+  }
+
+  .premium-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 212, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 24px 54px rgba(0, 212, 255, 0.08);
+  }
+
+  .card-label {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(181, 232, 240, 0.62);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 26px;
+  }
+
+  .divider {
+    position: relative;
+    height: 1px;
+    margin: 84px 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08) 14%, rgba(0, 212, 255, 0.28) 50%, rgba(255, 255, 255, 0.08) 86%, transparent);
+  }
+
+  .divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 999px;
+    background: rgba(208, 248, 255, 0.95);
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.24);
+    transform: translate(-50%, -50%);
+  }
+
+  .lang-switcher {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .lang-switcher button {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.64);
+    font-family: "Space Mono", monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+  }
+
+  .lang-switcher button.active {
+    background: linear-gradient(135deg, rgba(225, 249, 255, 0.98), rgba(0, 212, 255, 0.92));
+    color: #021017;
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.24);
+  }
+
+  .lang-switcher button:hover:not(.active) {
+    border-color: rgba(0, 212, 255, 0.28);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .form-group {
+    margin-bottom: 28px;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.88);
+    font-family: "Space Mono", monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 16px 18px;
+    color: #fff;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    transition:
+      border-color 0.28s ease,
+      box-shadow 0.28s ease,
+      background-color 0.28s ease;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: rgba(0, 212, 255, 0.4);
+    background: rgba(0, 212, 255, 0.05);
+    box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.08);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+  }
+
+  header {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  }
+
+  nav a {
+    position: relative;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  nav a.active {
+    color: rgba(221, 248, 255, 0.98);
+  }
+
+  nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -8px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.95), transparent);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+  }
+
+  .section-accent {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-accent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent),
+      radial-gradient(circle at top right, rgba(0, 212, 255, 0.05), transparent 35%),
+      radial-gradient(circle at bottom left, rgba(167, 139, 250, 0.05), transparent 30%);
+    pointer-events: none;
+  }
+
+  .section-panel {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 28px;
+    padding: clamp(1.5rem, 2vw, 2rem);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .section-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(0, 212, 255, 0.06), transparent 20%);
+    pointer-events: none;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.72s ease,
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.72s ease,
+      clip-path 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .headline-reveal {
+    filter: blur(10px);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .headline-reveal.active {
+    filter: blur(0);
+    clip-path: inset(0 0 0 0);
+  }
+
+  .fade-in {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .fade-in-down {
+    animation: fadeInDown 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .scale-in {
+    animation: scaleIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+  .delay-5 { animation-delay: 0.5s; }
+  .delay-6 { animation-delay: 0.6s; }
+
+  .contact-note,
+  .footer-meta-list li {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .contact-note {
+    margin-top: 1rem;
+  }
+
+  .footer-meta-list {
+    display: grid;
+    gap: 0.8rem;
+    list-style: none;
+  }
+
+  .footer-meta-list li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+
+  .footer-meta-list li::before {
+    content: "";
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-top: 0.45rem;
+    border-radius: 999px;
+    background: rgba(0, 212, 255, 0.82);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.22);
+    flex: 0 0 auto;
+  }
+
+  button:focus,
+  a:focus,
+  input:focus,
+  textarea:focus {
+    outline: 2px solid #00d4ff;
+    outline-offset: 2px;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes auroraFloat {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(1.5rem, -1.1rem, 0) scale(1.04);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 5vw;
+    }
+
+    .space-lg {
+      padding: 88px 0;
+    }
+
+    .space-md {
+      padding: 62px 0;
+    }
+
+    .space-sm {
+      padding: 38px 0;
+    }
+
+    .premium-card,
+    .section-panel {
+      padding: 24px;
+      border-radius: 22px;
+    }
+
+    .grid-2 {
+      gap: 18px;
+    }
+
+    .divider {
+      margin: 64px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .hero-bg::before,
+    .glow-mesh,
+    .magnetic-btn {
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-progress" aria-hidden="true">
+  <span id="scroll-progress-bar"></span>
+</div>
+
+<!-- ANIMATED BACKGROUND -->
+<div class="hero-bg">
+  <canvas id="canvas"></canvas>
+  <div class="noise-layer"></div>
+  <div class="glow-mesh glow-mesh-blue" style="top: 10%; left: 5%;"></div>
+  <div class="glow-mesh glow-mesh-purple" style="top: 30%; right: 10%;"></div>
+  <div class="glow-mesh glow-mesh-cyan" style="top: 60%; left: 20%;"></div>
+</div>
+
+<!-- HEADER -->
+<header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-lg border-b border-white/5">
+  <div class="container flex items-center justify-between h-20">
+    <div class="text-2xl font-black font-display">MM</div>
+    <nav class="hidden md:flex gap-8" data-i18n-aria-label="nav.primaryAria">
+      <a href="#services-ai" class="text-sm hover:text-[#00d4ff]" data-i18n="nav.services">Usługi</a>
+      <a href="#process" class="text-sm hover:text-[#00d4ff]" data-i18n="nav.process">Proces</a>
+      <a href="#contact" class="text-sm hover:text-[#00d4ff]" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+    <div class="flex items-center gap-6">
+      <div class="lang-switcher" role="group" data-i18n-aria-label="nav.languageSwitcher">
+        <button id="lang-pl" type="button" class="active" data-lang="pl" aria-pressed="true" data-i18n-aria-label="nav.langPlAria">PL</button>
+        <button id="lang-en" type="button" data-lang="en" aria-pressed="false" data-i18n-aria-label="nav.langEnAria">EN</button>
+      </div>
+      <button id="menu-btn" type="button" class="md:hidden p-2 hover:text-[#00d4ff]" aria-controls="mobile-menu" aria-expanded="false" data-i18n-aria-label="nav.menuOpen">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-menu" class="fixed top-20 left-0 right-0 hidden bg-black/80 backdrop-blur-lg border-b border-white/10 md:hidden z-40" aria-hidden="true">
+  <nav class="container py-6 flex flex-col gap-4" data-i18n-aria-label="nav.primaryAria">
+    <a href="#services-ai" class="hover:text-[#00d4ff]" data-i18n="nav.services">Usługi</a>
+    <a href="#process" class="hover:text-[#00d4ff]" data-i18n="nav.process">Proces</a>
+    <a href="#contact" class="hover:text-[#00d4ff]" data-i18n="nav.contact">Kontakt</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero-section pt-40 pb-32 md:pt-48 md:pb-40 space-lg relative">
+  <div class="container relative z-10">
+    <div class="max-w-5xl">
+      <div class="section-kicker fade-in" data-i18n="hero.kicker">MM Digital / web, AI, performance</div>
+      <h1 class="mb-8 reveal headline-reveal" data-i18n="hero.title">Zyskaj więcej zapytań dzięki nowoczesnej stronie i automatyzacji AI</h1>
+      <p class="text-lg mb-12 max-w-2xl reveal" style="transition-delay: 0.12s;" data-i18n="hero.body">
+        Projektujemy strony, które wspierają sprzedaż, i wdrażamy automatyzacje AI, które oszczędzają czas zespołu. Dla firm, które chcą rosnąć szybciej i mądrzej.
+      </p>
+      <div class="flex gap-3 flex-wrap fade-in delay-2 sm:gap-4">
+        <a href="tel:513471409" class="btn-primary magnetic-btn text-sm sm:text-base whitespace-nowrap" data-i18n="hero.call">Zadzwoń: 513 471 409</a>
+        <a href="#contact" class="btn-secondary magnetic-btn text-sm sm:text-base" data-i18n="hero.cta">Omówmy projekt</a>
+      </div>
+      <div class="hero-meta fade-in delay-3">
+        <span class="micro-pill" data-i18n="hero.meta.0">Obsługa PL / EN</span>
+        <span class="micro-pill" data-i18n="hero.meta.1">Design, wdrożenie i pomiar</span>
+        <span class="micro-pill" data-i18n="hero.meta.2">Jasny zakres i konkretne następne kroki</span>
+      </div>
+    </div>
+
+    <div class="mt-28 text-white/40 text-sm fade-in delay-4 font-mono uppercase tracking-[0.32em]" data-i18n="hero.scrollHint">
+      Scroll
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / INTRO -->
+<section class="space-md border-t border-white/10 relative section-accent">
+  <div class="container">
+    <div class="section-panel relative z-10">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-20">
+        <div class="fade-in">
+          <div class="section-kicker" data-i18n="about.kicker">Pozycjonowanie / wzrost</div>
+          <h2 class="mb-8 reveal headline-reveal" data-i18n="about.title">Dla firm, które chcą rosnąć szybciej</h2>
+          <p class="mb-6" data-i18n="about.body1">
+            MM Digital tworzy strony, które konwertują, i automatyzuje procesy z wykorzystaniem AI. Pracujemy z firmami, które traktują wzrost serio.
+          </p>
+          <p data-i18n="about.body2">Lepsza jakość zapytań. Sprawniejsze procesy. Więcej kontroli nad wzrostem.</p>
+        </div>
+        <div class="fade-in delay-1">
+          <h3 class="mb-6" data-i18n="about.pillarsTitle">Dwa filary wzrostu</h3>
+          <ul class="space-y-4 text-white/80">
+            <li class="flex gap-3">
+              <span class="text-[#00d4ff]">→</span>
+              <div>
+                <strong class="block" data-i18n="about.pillar1Title">Nowoczesne strony, które generują zapytania</strong>
+                <p class="text-white/60 text-sm mt-1" data-i18n="about.pillar1Body">Projektujemy i wdrażamy strony, które wyglądają premium, działają szybko i pomagają zamieniać ruch w leady.</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-[#00d4ff]">→</span>
+              <div>
+                <strong class="block" data-i18n="about.pillar2Title">Automatyzacja AI, która oszczędza czas</strong>
+                <p class="text-white/60 text-sm mt-1" data-i18n="about.pillar2Body">Budujemy agentów AI i workflow, które odciążają zespół, porządkują procesy i dają firmie skalę.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES: AUTOMATION AI -->
+<section id="services-ai" class="space-md scroll-mt-20 relative section-accent">
+  <div class="container relative z-10">
+    <div class="section-panel">
+      <div class="mb-16 fade-in">
+        <div class="section-kicker" data-i18n="services.ai.kicker">Usługa / AI automation</div>
+        <h2 class="mb-6 reveal headline-reveal" data-i18n="services.ai.title">Automatyzacja AI, która odciąża zespół i skaluje biznes</h2>
+        <p class="text-white/70 max-w-2xl" data-i18n="services.ai.description">
+          Kiedy firma rośnie, powtarzalne zadania zaczynają spowalniać sprzedaż i obsługę. Projektujemy automatyzacje AI, które działają 24/7 i uwalniają ludzi do ważniejszej pracy.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="premium-card fade-in delay-1">
+          <span class="card-label">01</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.ai.cards.responses.title">Błyskawiczna odpowiedź dla klientów</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.ai.cards.responses.body">
+            Agent AI odpowiada na najczęstsze pytania od razu, o każdej porze. Mniej utraconych leadów, lepsze doświadczenie klienta, szybsza ścieżka do rozmowy.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.responses.points.0">Odpowiedzi w sekundach, nie w godzinach</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.responses.points.1">Mniej utraconych leadów</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.responses.points.2">Lepsza konwersja z ruchu</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-2">
+          <span class="card-label">02</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.ai.cards.outbound.title">Automatyczny outbound do właściwych firm</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.ai.cards.outbound.body">
+            AI wysyła spersonalizowane wiadomości do wybranych kontaktów i prowadzi regularny follow-up. Zespół handlowy skupia się na rozmowach, nie na ręcznej wysyłce.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.outbound.points.0">Więcej rozmów przy mniejszym nakładzie pracy</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.outbound.points.1">Spójny follow-up bez ręcznej pracy</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.outbound.points.2">Sprzedaż skupiona na domykaniu</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-3">
+          <span class="card-label">03</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.ai.cards.followUp.title">Follow-up, który zwiększa szansę na odpowiedź</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.ai.cards.followUp.body">
+            Po pierwszym kontakcie automatyzacja przypomina się we właściwym momencie i z odpowiednim komunikatem. Żaden wartościowy kontakt nie znika z pipeline'u.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.followUp.points.0">Wyższa skuteczność domykania</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.followUp.points.1">Brak zapomnianych kontaktów</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.followUp.points.2">Sekwencje dopasowane do etapu rozmowy</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-4">
+          <span class="card-label">04</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.ai.cards.coldEmail.title">Cold email z personalizacją na skalę</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.ai.cards.coldEmail.body">
+            Tworzymy systemy, które przygotowują trafne wiadomości i wysyłają je w kontrolowany, jakościowy sposób. Więcej odpowiedzi, mniej przypadkowych wysyłek.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.coldEmail.points.0">Lepsze dopasowanie wiadomości do odbiorcy</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.coldEmail.points.1">Personalizacja bez ręcznego pisania</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.coldEmail.points.2">Większa skala bez ręcznego chaosu</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-5">
+          <span class="card-label">05</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.ai.cards.pipeline.title">Automatyzacja pipeline'u sprzedaży</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.ai.cards.pipeline.body">
+            Leady są kwalifikowane, tagowane i przekazywane dalej bez ręcznego przepisywania danych. Handlowcy dostają właściwe szanse we właściwym czasie.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.pipeline.points.0">Leady uporządkowane przed kontaktem handlowym</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.pipeline.points.1">Mniej pracy administracyjnej</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.pipeline.points.2">Sprawniejszy przepływ w pipeline'ie</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-6">
+          <span class="card-label">06</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.ai.cards.internal.title">Automatyzacja procesów wewnętrznych</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.ai.cards.internal.body">
+            Porządkujemy obieg danych, dokumentów i zadań. Zespół odzyskuje czas, a firma działa szybciej i z mniejszą liczbą błędów.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.internal.points.0">Mniej ręcznej pracy w codziennych operacjach</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.internal.points.1">Mniej błędów operacyjnych</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.ai.cards.internal.points.2">Sprawniejsze procesy end-to-end</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES: WEB DESIGN -->
+<section id="services-web" class="space-md scroll-mt-20 relative section-accent">
+  <div class="container relative z-10">
+    <div class="section-panel">
+      <div class="mb-16 fade-in">
+        <div class="section-kicker" data-i18n="services.web.kicker">Usługa / web design</div>
+        <h2 class="mb-6 reveal headline-reveal" data-i18n="services.web.title">Strony internetowe, które wspierają sprzedaż</h2>
+        <p class="text-white/70 max-w-2xl" data-i18n="services.web.description">
+          Dobra strona nie ma tylko dobrze wyglądać. Ma budować zaufanie, jasno komunikować ofertę i zamieniać odwiedzających w leady lub klientów.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="premium-card fade-in delay-1">
+          <span class="card-label">01</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.web.cards.website.title">Strona firmowa, która pracuje na wynik</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.web.cards.website.body">
+            Projektujemy serwisy firmowe, które wzmacniają markę, dobrze pozycjonują ofertę i pomagają generować zapytania.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.website.points.0">Premium wygląd, biznesowy efekt</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.website.points.1">Szybkość i SEO-ready</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.website.points.2">Lepsza jakość zapytań</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-2">
+          <span class="card-label">02</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.web.cards.landing.title">Landing page'e nastawione na konwersję</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.web.cards.landing.body">
+            Tworzymy landing pages pod kampanie, oferty i konkretne cele sprzedażowe. Każdy ekran jest projektowany z myślą o wyniku.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.landing.points.0">Wyższa skuteczność kampanii</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.landing.points.1">Struktura zoptymalizowana pod konwersję</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.landing.points.2">Szybkie wdrożenie</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-3">
+          <span class="card-label">03</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.web.cards.ecommerce.title">E-commerce gotowy do sprzedaży</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.web.cards.ecommerce.body">
+            Budujemy sklepy online, które łączą estetykę z wygodą zakupów. Płatności, logika sprzedaży i administracja działają jako jeden spójny system.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.ecommerce.points.0">Kompletny sklep gotowy do startu</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.ecommerce.points.1">Bezpieczne płatności i integracje</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.ecommerce.points.2">Wygodne zarządzanie sprzedażą</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-4">
+          <span class="card-label">04</span>
+          <h3 class="mb-4 text-xl" data-i18n="services.web.cards.apps.title">Dedykowane aplikacje webowe</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="services.web.cards.apps.body">
+            Projektujemy i wdrażamy narzędzia dopasowane do procesu Twojej firmy: od paneli wewnętrznych po produkty SaaS.
+          </p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.apps.points.0">Rozwiązanie dopasowane do biznesu</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.apps.points.1">Bezpieczna i stabilna architektura</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="services.web.cards.apps.points.2">Gotowość do dalszego skalowania</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES: META ADS -->
+<section id="services-meta" class="space-md scroll-mt-20 relative section-accent">
+  <div class="container relative z-10">
+    <div class="section-panel">
+      <div class="mb-16 fade-in">
+        <div class="section-kicker" data-i18n="services.meta.kicker">Usługa / Meta Ads</div>
+        <h2 class="mb-6 reveal headline-reveal" data-i18n="services.meta.title">Meta Ads, które dowożą leady i sprzedaż</h2>
+        <p class="text-white/70 max-w-2xl" data-i18n="services.meta.description">
+          Prowadzimy kampanie na Facebooku i Instagramie z myślą o wyniku biznesowym. Precyzyjny targeting, skuteczne kreacje i stała optymalizacja.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="premium-card fade-in delay-1">
+          <span class="card-label">01</span>
+          <h3 class="mb-4 text-lg" data-i18n="services.meta.cards.strategy.title">Strategia kampanii</h3>
+          <p class="text-white/70 text-sm" data-i18n="services.meta.cards.strategy.body">
+            Analiza odbiorców, testy kreacji i planowanie konwersji. Budujemy kampanie wokół jasnych celów biznesowych.
+          </p>
+        </div>
+
+        <div class="premium-card fade-in delay-2">
+          <span class="card-label">02</span>
+          <h3 class="mb-4 text-lg" data-i18n="services.meta.cards.leads.title">Generowanie leadów</h3>
+          <p class="text-white/70 text-sm" data-i18n="services.meta.cards.leads.body">
+            Pozyskujemy leady, które realnie mogą kupić. Grupy odbiorców, formularze i tracking ustawiamy pod ROI.
+          </p>
+        </div>
+
+        <div class="premium-card fade-in delay-3">
+          <span class="card-label">03</span>
+          <h3 class="mb-4 text-lg" data-i18n="services.meta.cards.sales.title">Kampanie sprzedażowe</h3>
+          <p class="text-white/70 text-sm" data-i18n="services.meta.cards.sales.body">
+            Tworzymy kampanie direct response, remarketing i optymalizację pod przychód, nie pod puste zasięgi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES: GOOGLE ADS -->
+<section id="services-google" class="space-md scroll-mt-20 relative section-accent">
+  <div class="container relative z-10">
+    <div class="section-panel">
+      <div class="mb-16 fade-in">
+        <div class="section-kicker" data-i18n="services.google.kicker">Usługa / Google Ads</div>
+        <h2 class="mb-6 reveal headline-reveal" data-i18n="services.google.title">Google Ads, które łapią istniejący popyt</h2>
+        <p class="text-white/70 max-w-2xl" data-i18n="services.google.description">
+          Twoi klienci już szukają rozwiązań w Google. Dbamy o to, żeby trafiali właśnie na Ciebie dzięki właściwym słowom kluczowym, komunikatom i optymalizacji.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="premium-card fade-in delay-1">
+          <span class="card-label">01</span>
+          <h3 class="mb-4 text-lg" data-i18n="services.google.cards.search.title">Search Ads</h3>
+          <p class="text-white/70 text-sm" data-i18n="services.google.cards.search.body">
+            Docieramy do osób z wysoką intencją zakupu, optymalizując słowa kluczowe, stawki i stronę docelową.
+          </p>
+        </div>
+
+        <div class="premium-card fade-in delay-2">
+          <span class="card-label">02</span>
+          <h3 class="mb-4 text-lg" data-i18n="services.google.cards.shopping.title">Google Shopping</h3>
+          <p class="text-white/70 text-sm" data-i18n="services.google.cards.shopping.body">
+            Porządkujemy feed produktowy, kampanie i stawki, żeby sprzedaż e-commerce była przewidywalna i skalowalna.
+          </p>
+        </div>
+
+        <div class="premium-card fade-in delay-3">
+          <span class="card-label">03</span>
+          <h3 class="mb-4 text-lg" data-i18n="services.google.cards.display.title">Display &amp; Remarketing</h3>
+          <p class="text-white/70 text-sm" data-i18n="services.google.cards.display.body">
+            Budujemy kampanie przypominające o marce i pomagające domknąć decyzję zakupową we właściwym momencie.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DELIVERY / TRUST -->
+<section class="space-md relative section-accent">
+  <div class="container relative z-10">
+    <div class="section-panel">
+      <div class="max-w-3xl mb-16">
+        <div class="section-kicker" data-i18n="delivery.kicker">Współpraca / deliverables</div>
+        <h2 class="mb-6 reveal headline-reveal" data-i18n="delivery.title">Co realnie otrzymujesz w ramach współpracy</h2>
+        <p class="text-white/70" data-i18n="delivery.description">
+          Bez obietnic bez pokrycia. Ustalamy zakres, wdrażamy, mierzymy i oddajemy uporządkowany system, z którym da się dalej pracować i który można rozwijać.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="premium-card fade-in delay-1">
+          <span class="card-label">01</span>
+          <h3 class="mb-4" data-i18n="delivery.cards.scope.title">Zakres i priorytety</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="delivery.cards.scope.body">Na starcie porządkujemy ofertę, cel projektu i miejsca, w których dziś uciekają zapytania albo czas zespołu.</p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.scope.points.0">Krótki kickoff i diagnoza obecnej sytuacji</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.scope.points.1">Priorytety ustalone pod realny cel biznesowy</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.scope.points.2">Zakres bez przypadkowych dodatków</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-2">
+          <span class="card-label">02</span>
+          <h3 class="mb-4" data-i18n="delivery.cards.build.title">Projekt i wdrożenie</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="delivery.cards.build.body">Powstaje dopracowany interfejs, techniczne wdrożenie i konkretne elementy potrzebne do uruchomienia sprzedaży lub automatyzacji.</p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.build.points.0">Responsywny design i uporządkowana architektura treści</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.build.points.1">Wdrożenie, integracje i techniczne QA</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.build.points.2">Rozwiązanie gotowe do codziennego użycia</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-3">
+          <span class="card-label">03</span>
+          <h3 class="mb-4" data-i18n="delivery.cards.measurement.title">Pomiar i gotowość operacyjna</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="delivery.cards.measurement.body">Nie kończymy na samym wyglądzie. Konfigurujemy to, co pozwala mierzyć działanie strony, kampanii albo workflow.</p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.measurement.points.0">Zdarzenia, formularze lub punkty przekazania leadów</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.measurement.points.1">Jasne miejsca kontroli jakości i testów</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.measurement.points.2">Podstawa do dalszej optymalizacji zamiast zgadywania</span></li>
+          </ul>
+        </div>
+
+        <div class="premium-card fade-in delay-4">
+          <span class="card-label">04</span>
+          <h3 class="mb-4" data-i18n="delivery.cards.handoff.title">Przekazanie i kolejne kroki</h3>
+          <p class="text-white/70 text-sm mb-4" data-i18n="delivery.cards.handoff.body">Po starcie klient dostaje dostęp, uporządkowany stan projektu i jasną rekomendację, co rozwijać dalej.</p>
+          <ul class="text-white/50 text-xs space-y-1">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.handoff.points.0">Dostępy, uporządkowane wdrożenie i checklistę startową</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.handoff.points.1">Krótki handoff zamiast zostawienia projektu bez kontekstu</span></li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span><span data-i18n="delivery.cards.handoff.points.2">Rekomendacje kolejnych usprawnień</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section id="process" class="space-md scroll-mt-20 relative section-accent">
+  <div class="container relative z-10">
+    <div class="section-kicker" data-i18n="process.kicker">Proces / delivery loop</div>
+    <h2 class="mb-20 reveal headline-reveal" data-i18n="process.title">Jak pracujemy: od strategii do wyniku</h2>
+
+    <div class="grid md:grid-cols-4 gap-8">
+      <div class="fade-in delay-1">
+        <div class="premium-card p-12 text-center mb-6">
+          <div class="text-5xl font-black mb-4 text-[#00d4ff]/20">01</div>
+          <h3 class="mb-4" data-i18n="process.steps.plan.title">Planowanie</h3>
+          <p class="text-white/70 text-sm" data-i18n="process.steps.plan.body">
+            Zaczynamy od zrozumienia Twojego biznesu, celów i priorytetów. Dzięki temu wiemy, co naprawdę ma dać efekt.
+          </p>
+        </div>
+      </div>
+
+      <div class="fade-in delay-2">
+        <div class="premium-card p-12 text-center mb-6">
+          <div class="text-5xl font-black mb-4 text-[#00d4ff]/20">02</div>
+          <h3 class="mb-4" data-i18n="process.steps.build.title">Projekt i wdrożenie</h3>
+          <p class="text-white/70 text-sm" data-i18n="process.steps.build.body">
+            Projektujemy rozwiązanie, budujemy je porządnie i dopracowujemy szczegóły, które wpływają na szybkość, użyteczność i konwersję.
+          </p>
+        </div>
+      </div>
+
+      <div class="fade-in delay-3">
+        <div class="premium-card p-12 text-center mb-6">
+          <div class="text-5xl font-black mb-4 text-[#00d4ff]/20">03</div>
+          <h3 class="mb-4" data-i18n="process.steps.launch.title">Start i optymalizacja</h3>
+          <p class="text-white/70 text-sm" data-i18n="process.steps.launch.body">
+            Po wdrożeniu mierzymy wyniki, obserwujemy dane i wprowadzamy usprawnienia tam, gdzie dają największy zwrot.
+          </p>
+        </div>
+      </div>
+
+      <div class="fade-in delay-4">
+        <div class="premium-card p-12 text-center mb-6">
+          <div class="text-5xl font-black mb-4 text-[#00d4ff]/20">04</div>
+          <h3 class="mb-4" data-i18n="process.steps.growth.title">Dalszy wzrost</h3>
+          <p class="text-white/70 text-sm" data-i18n="process.steps.growth.body">
+            Nie znikamy po starcie. Rozwijamy projekt razem z Tobą, kiedy pojawiają się nowe cele, kampanie i procesy.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT FORM -->
+<section id="contact" class="space-md scroll-mt-20 relative section-accent">
+  <div class="container max-w-2xl relative z-10">
+    <div class="section-kicker" data-i18n="contact.kicker">Next step / contact</div>
+    <h2 class="mb-4 reveal headline-reveal" data-i18n="contact.title">Gotowi na kolejny etap wzrostu?</h2>
+    <p class="text-white/70 mb-16 fade-in delay-1" data-i18n="contact.description">
+      Porozmawiajmy o Twojej firmie, celach i tym, gdzie możemy najszybciej poprawić wynik. Zadzwoń lub napisz.
+    </p>
+
+    <div class="mb-8 p-6 bg-white/5 border border-white/10 rounded-lg text-center fade-in delay-2">
+      <p class="text-white/70 text-sm mb-3" data-i18n="contact.callLabel">Zadzwoń do nas bezpośrednio</p>
+      <a href="tel:513471409" class="text-3xl font-bold text-[#00d4ff] hover:text-[#06b6d4] transition">513 471 409</a>
+      <p class="text-white/50 text-xs mt-4" data-i18n="contact.availability">Szybka konsultacja i konkretne następne kroki</p>
+    </div>
+
+    <form action="https://formspree.io/f/xvgzbzyk" method="POST" class="space-y-6 fade-in delay-2">
+      <div class="form-group">
+        <label for="contact-name" data-i18n="contact.nameLabel">Imię i nazwisko</label>
+        <input id="contact-name" type="text" name="name" required placeholder="Jan Kowalski" data-i18n-placeholder="contact.namePlaceholder" />
+      </div>
+
+      <div class="form-group">
+        <label for="contact-email" data-i18n="contact.emailLabel">Adres e-mail</label>
+        <input id="contact-email" type="email" name="email" required placeholder="jan@example.com" data-i18n-placeholder="contact.emailPlaceholder" />
+      </div>
+
+      <div class="form-group">
+        <label for="contact-message" data-i18n="contact.messageLabel">Opisz projekt</label>
+        <textarea id="contact-message" name="message" required placeholder="Opisz krótko swój projekt, ofertę lub cel..." data-i18n-placeholder="contact.messagePlaceholder"></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary magnetic-btn w-full md:w-auto" data-i18n="contact.submit">Omówmy projekt</button>
+    </form>
+    <p class="contact-note" data-i18n="contact.note">Najbardziej pomaga krótki opis celu, obecnej oferty i miejsca, w którym dziś projekt albo marketing najbardziej się blokują.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/10 py-20 relative">
+  <div class="container">
+    <div class="grid md:grid-cols-4 gap-12 mb-12">
+      <div>
+        <h3 class="text-sm font-black mb-4 uppercase tracking-wider text-[#00d4ff]">MM Digital</h3>
+        <p class="text-white/60 text-sm" data-i18n="footer.aboutBody">Butikowe studio web designu, automatyzacji AI i performance marketingu.</p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-black mb-4 uppercase tracking-wider text-[#00d4ff]" data-i18n="footer.servicesTitle">Usługi</h3>
+        <ul class="space-y-2 text-white/60 text-sm">
+          <li><a href="#services-ai" class="hover:text-[#00d4ff] focus:outline-none focus:ring-2 focus:ring-[#00d4ff] rounded px-1" data-i18n="footer.serviceAI">Automatyzacja AI</a></li>
+          <li><a href="#services-web" class="hover:text-[#00d4ff] focus:outline-none focus:ring-2 focus:ring-[#00d4ff] rounded px-1" data-i18n="footer.serviceWeb">Strony internetowe</a></li>
+          <li><a href="#services-meta" class="hover:text-[#00d4ff] focus:outline-none focus:ring-2 focus:ring-[#00d4ff] rounded px-1" data-i18n="footer.serviceMeta">Meta Ads</a></li>
+          <li><a href="#services-google" class="hover:text-[#00d4ff] focus:outline-none focus:ring-2 focus:ring-[#00d4ff] rounded px-1" data-i18n="footer.serviceGoogle">Google Ads</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-black mb-4 uppercase tracking-wider text-[#00d4ff]" data-i18n="footer.contactTitle">Kontakt</h3>
+        <ul class="space-y-2 text-white/60 text-sm">
+          <li><a href="tel:513471409" class="hover:text-[#00d4ff] transition font-medium text-[#00d4ff]">513 471 409</a></li>
+          <li class="hover:text-[#00d4ff] transition" data-i18n="footer.country">Polska</li>
+          <li><a href="#contact" class="hover:text-[#00d4ff] transition" data-i18n="footer.contactCta">Skontaktuj się</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-black mb-4 uppercase tracking-wider text-[#00d4ff]" data-i18n="footer.workingTitle">Współpraca</h3>
+        <ul class="footer-meta-list">
+          <li data-i18n="footer.info1">Obsługa i komunikacja w języku polskim oraz angielskim.</li>
+          <li data-i18n="footer.info2">Strategia, projekt, wdrożenie i pomiar spięte w jeden proces.</li>
+          <li data-i18n="footer.info3">Praca zdalna, z jasnym zakresem i konkretnymi kolejnymi krokami.</li>
+        </ul>
+        <a href="#process" class="inline-flex mt-5 text-sm text-[#00d4ff] hover:text-white" data-i18n="footer.processCta">Zobacz proces współpracy</a>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-white/40 text-sm">
+      <p data-i18n="footer.rights">© 2026 MM Digital. Wszystkie prawa zastrzeżone.</p>
+      <p data-i18n="footer.tagline">Tworzone z precyzją i wyczuciem.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// =====================================================
+// ANIMATED CANVAS BACKGROUND
+// =====================================================
+const canvas = document.getElementById('canvas');
+const ctx = canvas?.getContext('2d');
+const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement;
+let particles = [];
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+let animationFrameId = null;
+
+const prefersReducedMotion = () => reduceMotionQuery.matches;
+
+class Particle {
+  constructor() {
+    this.reset();
+    this.x = Math.random() * (canvas?.width || window.innerWidth);
+    this.y = Math.random() * (canvas?.height || window.innerHeight);
+  }
+
+  reset() {
+    this.size = Math.random() * 1.6 + 0.4;
+    this.speedX = Math.random() * 0.32 - 0.16;
+    this.speedY = Math.random() * 0.32 - 0.16;
+    this.opacity = Math.random() * 0.35 + 0.08;
+  }
+
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+
+    const dx = mouseX - this.x;
+    const dy = mouseY - this.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    const maxDistance = 180;
+
+    if (distance < maxDistance) {
+      const angle = Math.atan2(dy, dx);
+      const force = (maxDistance - distance) / maxDistance;
+      this.x -= Math.cos(angle) * force * 1.1;
+      this.y -= Math.sin(angle) * force * 1.1;
+    }
+
+    if (canvas) {
+      if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+      if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    }
+  }
+
+  draw() {
+    if (!ctx) return;
+    ctx.fillStyle = `rgba(0, 212, 255, ${this.opacity})`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function resizeCanvas() {
+  if (!canvas) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function createParticles() {
+  const count = prefersReducedMotion() ? 18 : 36;
+  particles = Array.from({ length: count }, () => new Particle());
+}
+
+function drawParticles(animate = false) {
+  if (!ctx || !canvas) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((particle) => {
+    if (animate) {
+      particle.update();
+    }
+    particle.draw();
+  });
+}
+
+function animateParticles() {
+  drawParticles(true);
+  animationFrameId = requestAnimationFrame(animateParticles);
+}
+
+function restartParticles() {
+  if (!canvas || !ctx) return;
+  cancelAnimationFrame(animationFrameId);
+  resizeCanvas();
+  createParticles();
+
+  if (prefersReducedMotion()) {
+    drawParticles(false);
+    return;
+  }
+
+  animateParticles();
+}
+
+function handlePointerMove(event) {
+  mouseX = event.clientX;
+  mouseY = event.clientY;
+
+  const x = (event.clientX / window.innerWidth) * 100;
+  const y = (event.clientY / window.innerHeight) * 100;
+  root.style.setProperty('--pointer-x', `${x}%`);
+  root.style.setProperty('--pointer-y', `${y}%`);
+}
+
+resizeCanvas();
+createParticles();
+restartParticles();
+
+window.addEventListener('resize', () => {
+  restartParticles();
+});
+
+document.addEventListener('mousemove', handlePointerMove, { passive: true });
+
+reduceMotionQuery.addEventListener('change', () => {
+  restartParticles();
+});
+
+// =====================================================
+// CENTRALIZED I18N
+// =====================================================
+const TRANSLATIONS = {
+  pl: {
+    meta: {
+      title: "MM Digital — Premium Web Design i automatyzacja AI",
+      description: "Projektujemy dopracowane strony internetowe, wdrażamy automatyzacje AI i prowadzimy kampanie Meta oraz Google Ads dla firm nastawionych na wzrost.",
+    },
+    nav: {
+      primaryAria: "Nawigacja główna",
+      languageSwitcher: "Wybór języka",
+      langPlAria: "Przełącz na język polski",
+      langEnAria: "Przełącz na język angielski",
+      menuOpen: "Otwórz menu",
+      menuClose: "Zamknij menu",
+      services: "Usługi",
+      process: "Proces",
+      contact: "Kontakt",
+    },
+    hero: {
+      kicker: "MM Digital / web, AI, performance",
+      title: "Zyskaj więcej zapytań dzięki nowoczesnej stronie i automatyzacji AI",
+      body: "Projektujemy strony, które wspierają sprzedaż, i wdrażamy automatyzacje AI, które oszczędzają czas zespołu. Dla firm, które chcą rosnąć szybciej i mądrzej.",
+      call: "Zadzwoń: 513 471 409",
+      cta: "Omówmy projekt",
+      meta: [
+        "Obsługa PL / EN",
+        "Design, wdrożenie i pomiar",
+        "Jasny zakres i konkretne następne kroki",
+      ],
+      scrollHint: "Scroll",
+    },
+    about: {
+      kicker: "Pozycjonowanie / wzrost",
+      title: "Dla firm, które chcą rosnąć szybciej",
+      body1: "MM Digital tworzy strony, które konwertują, i automatyzuje kluczowe procesy z wykorzystaniem AI. Pracujemy z firmami, które traktują wzrost serio.",
+      body2: "Lepsza jakość zapytań. Sprawniejsze procesy. Więcej kontroli nad wzrostem.",
+      pillarsTitle: "Dwa filary wzrostu",
+      pillar1Title: "Nowoczesne strony, które generują zapytania",
+      pillar1Body: "Projektujemy i wdrażamy strony, które wyglądają premium, działają szybko i pomagają zamieniać ruch w leady.",
+      pillar2Title: "Automatyzacja AI, która oszczędza czas",
+      pillar2Body: "Budujemy agentów AI i workflow, które odciążają zespół, porządkują procesy i dają firmie skalę.",
+    },
+    services: {
+      ai: {
+        kicker: "Usługa / AI automation",
+        title: "Automatyzacja AI, która odciąża zespół i skaluje biznes",
+        description: "Kiedy firma rośnie, powtarzalne zadania zaczynają spowalniać sprzedaż i obsługę. Projektujemy automatyzacje AI, które działają 24/7 i uwalniają ludzi do ważniejszej pracy.",
+        cards: {
+          responses: {
+            title: "Błyskawiczna odpowiedź dla klientów",
+            body: "Agent AI odpowiada na najczęstsze pytania od razu, o każdej porze. Mniej utraconych leadów, lepsze doświadczenie klienta, szybsza ścieżka do rozmowy.",
+            points: [
+              "Odpowiedzi w sekundach, nie w godzinach",
+              "Mniej utraconych leadów",
+              "Lepsza konwersja z ruchu",
+            ],
+          },
+          outbound: {
+            title: "Automatyczny outbound do właściwych firm",
+            body: "AI wysyła spersonalizowane wiadomości do wybranych kontaktów i prowadzi regularny follow-up. Zespół handlowy skupia się na rozmowach, nie na ręcznej wysyłce.",
+            points: [
+              "Więcej rozmów przy mniejszym nakładzie pracy",
+              "Spójny follow-up bez ręcznej pracy",
+              "Sprzedaż skupiona na domykaniu",
+            ],
+          },
+          followUp: {
+            title: "Follow-up, który zwiększa szansę na odpowiedź",
+            body: "Po pierwszym kontakcie automatyzacja przypomina się we właściwym momencie i z odpowiednim komunikatem. Żaden wartościowy kontakt nie znika z pipeline'u.",
+            points: [
+              "Wyższa skuteczność domykania",
+              "Brak zapomnianych kontaktów",
+              "Sekwencje dopasowane do etapu rozmowy",
+            ],
+          },
+          coldEmail: {
+            title: "Cold email z personalizacją na skalę",
+            body: "Tworzymy systemy, które przygotowują trafne wiadomości i wysyłają je w kontrolowany, jakościowy sposób. Więcej odpowiedzi, mniej przypadkowych wysyłek.",
+            points: [
+              "Lepsze dopasowanie wiadomości do odbiorcy",
+              "Personalizacja bez ręcznego pisania",
+              "Większa skala bez ręcznego chaosu",
+            ],
+          },
+          pipeline: {
+            title: "Automatyzacja pipeline'u sprzedaży",
+            body: "Leady są kwalifikowane, tagowane i przekazywane dalej bez ręcznego przepisywania danych. Handlowcy dostają właściwe szanse we właściwym czasie.",
+            points: [
+              "Leady uporządkowane przed kontaktem handlowym",
+              "Mniej pracy administracyjnej",
+              "Sprawniejszy przepływ w pipeline'ie",
+            ],
+          },
+          internal: {
+            title: "Automatyzacja procesów wewnętrznych",
+            body: "Porządkujemy obieg danych, dokumentów i zadań. Zespół odzyskuje czas, a firma działa szybciej i z mniejszą liczbą błędów.",
+            points: [
+              "Mniej ręcznej pracy w codziennych operacjach",
+              "Mniej błędów operacyjnych",
+              "Sprawniejsze procesy end-to-end",
+            ],
+          },
+        },
+      },
+      web: {
+        kicker: "Usługa / web design",
+        title: "Strony internetowe, które wspierają sprzedaż",
+        description: "Dobra strona nie ma tylko dobrze wyglądać. Ma budować zaufanie, jasno komunikować ofertę i zamieniać odwiedzających w leady lub klientów.",
+        cards: {
+          website: {
+            title: "Strona firmowa, która pracuje na wynik",
+            body: "Projektujemy serwisy firmowe, które wzmacniają markę, dobrze pozycjonują ofertę i pomagają generować zapytania.",
+            points: [
+              "Premium wygląd, biznesowy efekt",
+              "Szybkość i SEO-ready",
+              "Lepsza jakość zapytań",
+            ],
+          },
+          landing: {
+            title: "Landing page'e nastawione na konwersję",
+            body: "Tworzymy landing pages pod kampanie, oferty i konkretne cele sprzedażowe. Każdy ekran jest projektowany z myślą o wyniku.",
+            points: [
+              "Wyższa skuteczność kampanii",
+              "Struktura zoptymalizowana pod konwersję",
+              "Szybkie wdrożenie",
+            ],
+          },
+          ecommerce: {
+            title: "E-commerce gotowy do sprzedaży",
+            body: "Budujemy sklepy online, które łączą estetykę z wygodą zakupów. Płatności, logika sprzedaży i administracja działają jako jeden spójny system.",
+            points: [
+              "Kompletny sklep gotowy do startu",
+              "Bezpieczne płatności i integracje",
+              "Wygodne zarządzanie sprzedażą",
+            ],
+          },
+          apps: {
+            title: "Dedykowane aplikacje webowe",
+            body: "Projektujemy i wdrażamy narzędzia dopasowane do procesu Twojej firmy: od paneli wewnętrznych po produkty SaaS.",
+            points: [
+              "Rozwiązanie dopasowane do biznesu",
+              "Bezpieczna i stabilna architektura",
+              "Gotowość do dalszego skalowania",
+            ],
+          },
+        },
+      },
+      meta: {
+        kicker: "Usługa / Meta Ads",
+        title: "Meta Ads, które dowożą leady i sprzedaż",
+        description: "Prowadzimy kampanie na Facebooku i Instagramie z myślą o wyniku biznesowym. Precyzyjny targeting, skuteczne kreacje i stała optymalizacja.",
+        cards: {
+          strategy: {
+            title: "Strategia kampanii",
+            body: "Analiza odbiorców, testy kreacji i planowanie konwersji. Budujemy kampanie wokół jasnych celów biznesowych.",
+          },
+          leads: {
+            title: "Generowanie leadów",
+            body: "Pozyskujemy leady, które realnie mogą kupić. Grupy odbiorców, formularze i tracking ustawiamy pod ROI.",
+          },
+          sales: {
+            title: "Kampanie sprzedażowe",
+            body: "Tworzymy kampanie direct response, remarketing i optymalizację pod przychód, nie pod puste zasięgi.",
+          },
+        },
+      },
+      google: {
+        kicker: "Usługa / Google Ads",
+        title: "Google Ads, które łapią istniejący popyt",
+        description: "Twoi klienci już szukają rozwiązań w Google. Dbamy o to, żeby trafiali właśnie na Ciebie dzięki właściwym słowom kluczowym, komunikatom i optymalizacji.",
+        cards: {
+          search: {
+            title: "Search Ads",
+            body: "Docieramy do osób z wysoką intencją zakupu, optymalizując słowa kluczowe, stawki i stronę docelową.",
+          },
+          shopping: {
+            title: "Google Shopping",
+            body: "Porządkujemy feed produktowy, kampanie i stawki, żeby sprzedaż e-commerce była przewidywalna i skalowalna.",
+          },
+          display: {
+            title: "Display & Remarketing",
+            body: "Budujemy kampanie przypominające o marce i pomagające domknąć decyzję zakupową we właściwym momencie.",
+          },
+        },
+      },
+    },
+    delivery: {
+      kicker: "Współpraca / deliverables",
+      title: "Co realnie otrzymujesz w ramach współpracy",
+      description: "Bez obietnic bez pokrycia. Ustalamy zakres, wdrażamy, mierzymy i oddajemy uporządkowany system, z którym da się dalej pracować i który można rozwijać.",
+      cards: {
+        scope: {
+          title: "Zakres i priorytety",
+          body: "Na starcie porządkujemy ofertę, cel projektu i miejsca, w których dziś uciekają zapytania albo czas zespołu.",
+          points: [
+            "Krótki kickoff i diagnoza obecnej sytuacji",
+            "Priorytety ustalone pod realny cel biznesowy",
+            "Zakres bez przypadkowych dodatków",
+          ],
+        },
+        build: {
+          title: "Projekt i wdrożenie",
+          body: "Powstaje dopracowany interfejs, techniczne wdrożenie i konkretne elementy potrzebne do uruchomienia sprzedaży lub automatyzacji.",
+          points: [
+            "Responsywny design i uporządkowana architektura treści",
+            "Wdrożenie, integracje i techniczne QA",
+            "Rozwiązanie gotowe do codziennego użycia",
+          ],
+        },
+        measurement: {
+          title: "Pomiar i gotowość operacyjna",
+          body: "Nie kończymy na samym wyglądzie. Konfigurujemy to, co pozwala mierzyć działanie strony, kampanii albo workflow.",
+          points: [
+            "Zdarzenia, formularze lub punkty przekazania leadów",
+            "Jasne miejsca kontroli jakości i testów",
+            "Podstawa do dalszej optymalizacji zamiast zgadywania",
+          ],
+        },
+        handoff: {
+          title: "Przekazanie i kolejne kroki",
+          body: "Po starcie klient dostaje dostęp, uporządkowany stan projektu i jasną rekomendację, co rozwijać dalej.",
+          points: [
+            "Dostępy, uporządkowane wdrożenie i checklistę startową",
+            "Krótki handoff zamiast zostawienia projektu bez kontekstu",
+            "Rekomendacje kolejnych usprawnień",
+          ],
+        },
+      },
+    },
+    process: {
+      kicker: "Proces / delivery loop",
+      title: "Jak pracujemy: od strategii do wyniku",
+      steps: {
+        plan: {
+          title: "Planowanie",
+          body: "Zaczynamy od zrozumienia Twojego biznesu, celów i priorytetów. Dzięki temu wiemy, co naprawdę ma dać efekt.",
+        },
+        build: {
+          title: "Projekt i wdrożenie",
+          body: "Projektujemy rozwiązanie, budujemy je porządnie i dopracowujemy szczegóły, które wpływają na szybkość, użyteczność i konwersję.",
+        },
+        launch: {
+          title: "Start i optymalizacja",
+          body: "Po wdrożeniu mierzymy wyniki, obserwujemy dane i wprowadzamy usprawnienia tam, gdzie dają największy zwrot.",
+        },
+        growth: {
+          title: "Dalszy wzrost",
+          body: "Nie znikamy po starcie. Rozwijamy projekt razem z Tobą, kiedy pojawiają się nowe cele, kampanie i procesy.",
+        },
+      },
+    },
+    contact: {
+      kicker: "Next step / contact",
+      title: "Gotowi na kolejny etap wzrostu?",
+      description: "Porozmawiajmy o Twojej firmie, celach i tym, gdzie możemy najszybciej poprawić wynik. Zadzwoń lub napisz.",
+      callLabel: "Zadzwoń do nas bezpośrednio",
+      availability: "Szybka konsultacja i konkretne następne kroki",
+      nameLabel: "Imię i nazwisko",
+      emailLabel: "Adres e-mail",
+      messageLabel: "Opisz projekt",
+      namePlaceholder: "Jan Kowalski",
+      emailPlaceholder: "jan@example.com",
+      messagePlaceholder: "Opisz krótko swój projekt, ofertę lub cel...",
+      submit: "Omówmy projekt",
+      note: "Najbardziej pomaga krótki opis celu, obecnej oferty i miejsca, w którym dziś projekt albo marketing najbardziej się blokują.",
+    },
+    footer: {
+      aboutBody: "Butikowe studio projektowania stron, automatyzacji AI i performance marketingu.",
+      servicesTitle: "Usługi",
+      serviceAI: "Automatyzacja AI",
+      serviceWeb: "Strony internetowe",
+      serviceMeta: "Meta Ads",
+      serviceGoogle: "Google Ads",
+      contactTitle: "Kontakt",
+      country: "Polska",
+      contactCta: "Skontaktuj się",
+      workingTitle: "Współpraca",
+      info1: "Obsługa i komunikacja w języku polskim oraz angielskim.",
+      info2: "Strategia, projekt, wdrożenie i pomiar spięte w jeden proces.",
+      info3: "Praca zdalna, z jasnym zakresem i konkretnymi kolejnymi krokami.",
+      processCta: "Zobacz proces współpracy",
+      rights: "© 2026 MM Digital. Wszystkie prawa zastrzeżone.",
+      tagline: "Tworzone z precyzją i wyczuciem.",
+    },
+  },
+  en: {
+    meta: {
+      title: "MM Digital — Premium Web Design & AI Automation",
+      description: "We design refined websites, implement AI automation, and run Meta and Google Ads campaigns for growth-focused companies.",
+    },
+    nav: {
+      primaryAria: "Primary navigation",
+      languageSwitcher: "Language switcher",
+      langPlAria: "Switch to Polish",
+      langEnAria: "Switch to English",
+      menuOpen: "Open menu",
+      menuClose: "Close menu",
+      services: "Services",
+      process: "Process",
+      contact: "Contact",
+    },
+    hero: {
+      kicker: "MM Digital / web, AI, performance",
+      title: "Get more qualified inquiries with a modern website and AI automation",
+      body: "We build websites that support sales and AI workflows that save your team time. For companies ready to grow faster and smarter.",
+      call: "Call: 513 471 409",
+      cta: "Let's talk about your project",
+      meta: [
+        "PL / EN communication",
+        "Design, implementation, measurement",
+        "Clear scope and concrete next steps",
+      ],
+      scrollHint: "Scroll",
+    },
+    about: {
+      kicker: "Positioning / growth",
+      title: "For companies ready to grow faster",
+      body1: "MM Digital builds websites that convert and automates core business processes with AI. We work with companies that take growth seriously.",
+      body2: "Better-quality inquiries. Smoother operations. More control over growth.",
+      pillarsTitle: "Two growth pillars",
+      pillar1Title: "Modern websites that generate inquiries",
+      pillar1Body: "We design and launch premium-looking websites that load fast and turn traffic into qualified leads.",
+      pillar2Title: "AI automation that saves time",
+      pillar2Body: "We build AI agents and workflows that reduce manual work, streamline operations, and give your business room to scale.",
+    },
+    services: {
+      ai: {
+        kicker: "Service / AI automation",
+        title: "AI automation that frees up your team and scales your business",
+        description: "As your company grows, repetitive work starts slowing down sales and delivery. We design AI workflows that run 24/7 and free your team for higher-value work.",
+        cards: {
+          responses: {
+            title: "Instant responses for your customers",
+            body: "An AI agent answers common questions immediately, around the clock. Fewer lost leads, a better customer experience, and a faster path to conversation.",
+            points: [
+              "Replies in seconds, not hours",
+              "Fewer missed leads",
+              "Better conversion from traffic",
+            ],
+          },
+          outbound: {
+            title: "Automated outbound to the right prospects",
+            body: "AI sends personalized messages to selected contacts and keeps follow-ups moving. Your sales team stays focused on conversations, not manual outreach.",
+            points: [
+              "More conversations with less effort",
+              "Consistent follow-up without manual work",
+              "Sales stays focused on closing",
+            ],
+          },
+          followUp: {
+            title: "Follow-up that improves reply rates",
+            body: "After the first touchpoint, automation follows up at the right moment with the right message. Valuable prospects never disappear from the pipeline.",
+            points: [
+              "Higher close rates",
+              "No forgotten prospects",
+              "Sequences matched to deal stage",
+            ],
+          },
+          coldEmail: {
+            title: "Cold email with personalization at scale",
+            body: "We build systems that prepare relevant messages and send them in a controlled, high-quality way. More replies, fewer random blasts.",
+            points: [
+              "Better message-to-audience fit",
+              "Personalization without manual writing",
+              "More scale without manual chaos",
+            ],
+          },
+          pipeline: {
+            title: "Sales pipeline automation",
+            body: "Leads are qualified, tagged, and routed without manual copy-paste. Sales gets the right opportunities at the right moment.",
+            points: [
+              "Leads organized before the sales touchpoint",
+              "Less admin work",
+              "Smoother flow through the pipeline",
+            ],
+          },
+          internal: {
+            title: "Internal process automation",
+            body: "We streamline data, documents, and recurring workflows. Your team gets time back and the business runs faster with fewer mistakes.",
+            points: [
+              "Less manual work in day-to-day operations",
+              "Fewer operational errors",
+              "Smoother end-to-end processes",
+            ],
+          },
+        },
+      },
+      web: {
+        kicker: "Service / web design",
+        title: "Websites built to support sales",
+        description: "A strong website should do more than look good. It should build trust, clarify your offer, and turn visitors into leads or customers.",
+        cards: {
+          website: {
+            title: "A company website built for results",
+            body: "We design brand websites that strengthen credibility, position your offer clearly, and help generate quality inquiries.",
+            points: [
+              "Premium look with business impact",
+              "Fast and SEO-ready",
+              "Better-quality leads",
+            ],
+          },
+          landing: {
+            title: "Landing pages built to convert",
+            body: "We create landing pages for campaigns, offers, and specific sales goals. Every section is designed to move people toward action.",
+            points: [
+              "Higher campaign efficiency",
+              "Conversion-driven structure",
+              "Fast launch",
+            ],
+          },
+          ecommerce: {
+            title: "E-commerce built to sell",
+            body: "We build online stores that combine strong design with an easy buying experience. Payments, selling logic, and admin work together as one system.",
+            points: [
+              "Complete store ready to launch",
+              "Secure payments and integrations",
+              "Simple sales management",
+            ],
+          },
+          apps: {
+            title: "Custom web applications",
+            body: "We design and ship tools tailored to your business process, from internal dashboards to SaaS products.",
+            points: [
+              "Built around your business",
+              "Secure, stable architecture",
+              "Ready to scale further",
+            ],
+          },
+        },
+      },
+      meta: {
+        kicker: "Service / Meta Ads",
+        title: "Meta Ads that drive leads and sales",
+        description: "We run Facebook and Instagram campaigns with business outcomes in mind. Precise targeting, strong creative, and continuous optimization.",
+        cards: {
+          strategy: {
+            title: "Campaign strategy",
+            body: "Audience research, creative testing, and conversion planning. We build campaigns around clear business goals.",
+          },
+          leads: {
+            title: "Lead generation",
+            body: "We attract leads with real buying potential. Audiences, forms, and tracking are set up around ROI.",
+          },
+          sales: {
+            title: "Sales campaigns",
+            body: "We build direct-response campaigns, remarketing flows, and revenue-focused optimization instead of chasing empty reach.",
+          },
+        },
+      },
+      google: {
+        kicker: "Service / Google Ads",
+        title: "Google Ads that capture existing demand",
+        description: "Your customers are already searching on Google. We make sure they find you through the right keywords, messaging, and ongoing optimization.",
+        cards: {
+          search: {
+            title: "Search Ads",
+            body: "We reach high-intent buyers by optimizing keywords, bids, and landing pages around conversion.",
+          },
+          shopping: {
+            title: "Google Shopping",
+            body: "We structure feeds, campaigns, and bidding so e-commerce growth becomes more predictable and scalable.",
+          },
+          display: {
+            title: "Display & Remarketing",
+            body: "We build campaigns that keep your brand top of mind and help close the purchase decision at the right moment.",
+          },
+        },
+      },
+    },
+    delivery: {
+      kicker: "Engagement / deliverables",
+      title: "What you actually receive in the engagement",
+      description: "No made-up proof points. We define the scope, implement the work, measure what matters, and hand over a system that is organized and ready to grow.",
+      cards: {
+        scope: {
+          title: "Scope and priorities",
+          body: "We start by clarifying the offer, the project goal, and the areas where leads or team time are being lost today.",
+          points: [
+            "Short kickoff and diagnosis of the current situation",
+            "Priorities aligned with an actual business goal",
+            "Scope without random add-ons",
+          ],
+        },
+        build: {
+          title: "Design and implementation",
+          body: "You get a refined interface, a technical implementation, and the specific pieces required to launch sales or automation properly.",
+          points: [
+            "Responsive design and clear content architecture",
+            "Implementation, integrations, and technical QA",
+            "A solution ready for everyday use",
+          ],
+        },
+        measurement: {
+          title: "Measurement and operational readiness",
+          body: "We do not stop at visuals. We configure what is needed to measure how the site, campaign, or workflow is actually performing.",
+          points: [
+            "Events, forms, or lead handoff points",
+            "Clear quality-control and testing checkpoints",
+            "A foundation for optimization instead of guesswork",
+          ],
+        },
+        handoff: {
+          title: "Handoff and next steps",
+          body: "After launch, you receive access, an organized project state, and a clear recommendation for what to improve next.",
+          points: [
+            "Access, a tidy implementation, and a launch checklist",
+            "A short handoff instead of being left without context",
+            "Recommendations for the next improvements",
+          ],
+        },
+      },
+    },
+    process: {
+      kicker: "Process / delivery loop",
+      title: "How we work: from strategy to results",
+      steps: {
+        plan: {
+          title: "Planning",
+          body: "We start by understanding your business, goals, and priorities so we know what actually needs to move the needle.",
+        },
+        build: {
+          title: "Design & build",
+          body: "We design the right solution, build it properly, and refine the details that affect speed, usability, and conversion.",
+        },
+        launch: {
+          title: "Launch & optimize",
+          body: "After launch, we track results, review the data, and improve the areas with the biggest return.",
+        },
+        growth: {
+          title: "Ongoing growth",
+          body: "We don't disappear after launch. We keep improving the project as new goals, campaigns, and processes appear.",
+        },
+      },
+    },
+    contact: {
+      kicker: "Next step / contact",
+      title: "Ready for the next stage of growth?",
+      description: "Let's talk about your business, your goals, and where we can improve results the fastest. Call us or send a message.",
+      callLabel: "Call us directly",
+      availability: "Fast consultation and clear next steps",
+      nameLabel: "Full name",
+      emailLabel: "Email address",
+      messageLabel: "Tell us about your project",
+      namePlaceholder: "Jane Smith",
+      emailPlaceholder: "jane@example.com",
+      messagePlaceholder: "Briefly describe your project, offer, or goal...",
+      submit: "Let's talk about your project",
+      note: "The most useful message includes your goal, your current offer, and the part of the project or marketing that feels blocked right now.",
+    },
+    footer: {
+      aboutBody: "Boutique studio for web design, AI automation, and performance marketing.",
+      servicesTitle: "Services",
+      serviceAI: "AI Automation",
+      serviceWeb: "Web Design",
+      serviceMeta: "Meta Ads",
+      serviceGoogle: "Google Ads",
+      contactTitle: "Contact",
+      country: "Poland",
+      contactCta: "Get in touch",
+      workingTitle: "Engagement",
+      info1: "Communication and delivery in both Polish and English.",
+      info2: "Strategy, design, implementation, and measurement in one process.",
+      info3: "Remote-first collaboration with clear scope and concrete next steps.",
+      processCta: "See how the process works",
+      rights: "© 2026 MM Digital. All rights reserved.",
+      tagline: "Built with precision and intent.",
+    },
+  },
+};
+
+const DEFAULT_LANGUAGE = 'pl';
+const STORAGE_KEY = 'mm-digital-language';
+const LEGACY_STORAGE_KEY = 'language';
+const SUPPORTED_LANGUAGES = Object.keys(TRANSLATIONS);
+const metaDescription = document.querySelector('meta[name="description"]');
+const languageButtons = document.querySelectorAll('.lang-switcher [data-lang]');
+const menuBtn = document.getElementById('menu-btn');
+const menuIcon = menuBtn?.querySelector('.material-symbols-outlined');
+const mobileMenu = document.getElementById('mobile-menu');
+const progressBar = document.getElementById('scroll-progress-bar');
+const navigationLinks = document.querySelectorAll('header nav a[href^="#"], #mobile-menu nav a[href^="#"]');
+let currentLanguage = window.__MM_INITIAL_LANGUAGE__ || DEFAULT_LANGUAGE;
+
+function getTranslation(lang, key) {
+  const value = key.split('.').reduce((result, part) => result?.[part], TRANSLATIONS[lang]);
+
+  if (typeof value !== 'string') {
+    console.warn(`Missing translation for "${key}" in "${lang}"`);
+    return '';
+  }
+
+  return value;
+}
+
+function applyTranslatedAttribute(selector, datasetProperty, attributeName, lang) {
+  document.querySelectorAll(selector).forEach((element) => {
+    const key = element.dataset[datasetProperty];
+    const value = getTranslation(lang, key);
+    if (value) {
+      element.setAttribute(attributeName, value);
+    }
+  });
+}
+
+function updateLanguageButtons(lang) {
+  languageButtons.forEach((button) => {
+    const isActive = button.dataset.lang === lang;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
+function isMobileMenuOpen() {
+  return mobileMenu && !mobileMenu.classList.contains('hidden');
+}
+
+function updateMenuButtonState() {
+  if (!menuBtn || !mobileMenu) return;
+
+  const menuOpen = isMobileMenuOpen();
+  menuBtn.setAttribute('aria-expanded', String(menuOpen));
+  menuBtn.setAttribute('aria-label', getTranslation(currentLanguage, menuOpen ? 'nav.menuClose' : 'nav.menuOpen'));
+  mobileMenu.setAttribute('aria-hidden', String(!menuOpen));
+
+  if (menuIcon) {
+    menuIcon.textContent = menuOpen ? 'close' : 'menu';
+  }
+}
+
+function setMobileMenuState(open) {
+  if (!mobileMenu) return;
+  mobileMenu.classList.toggle('hidden', !open);
+  updateMenuButtonState();
+}
+
+function applyTranslations(lang) {
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.language = lang;
+  document.title = getTranslation(lang, 'meta.title');
+
+  if (metaDescription) {
+    metaDescription.setAttribute('content', getTranslation(lang, 'meta.description'));
+  }
+
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    const value = getTranslation(lang, element.dataset.i18n);
+    if (value) {
+      element.textContent = value;
+    }
+  });
+
+  applyTranslatedAttribute('[data-i18n-placeholder]', 'i18nPlaceholder', 'placeholder', lang);
+  applyTranslatedAttribute('[data-i18n-aria-label]', 'i18nAriaLabel', 'aria-label', lang);
+
+  updateLanguageButtons(lang);
+  updateMenuButtonState();
+  document.documentElement.dataset.i18nReady = 'true';
+}
+
+function getStoredLanguage() {
+  if (window.__MM_INITIAL_LANGUAGE__ && SUPPORTED_LANGUAGES.includes(window.__MM_INITIAL_LANGUAGE__)) {
+    return window.__MM_INITIAL_LANGUAGE__;
+  }
+
+  try {
+    const storedLanguage = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+    return SUPPORTED_LANGUAGES.includes(storedLanguage) ? storedLanguage : DEFAULT_LANGUAGE;
+  } catch (error) {
+    return DEFAULT_LANGUAGE;
+  }
+}
+
+function persistLanguage(lang) {
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+    localStorage.setItem(LEGACY_STORAGE_KEY, lang);
+  } catch (error) {
+    console.warn('Unable to persist language preference.', error);
+  }
+}
+
+function setLanguage(lang, { persist = true } = {}) {
+  currentLanguage = SUPPORTED_LANGUAGES.includes(lang) ? lang : DEFAULT_LANGUAGE;
+  if (persist) {
+    persistLanguage(currentLanguage);
+  }
+  applyTranslations(currentLanguage);
+}
+
+languageButtons.forEach((button) => {
+  button.addEventListener('click', () => setLanguage(button.dataset.lang));
+});
+
+menuBtn?.addEventListener('click', () => {
+  setMobileMenuState(!isMobileMenuOpen());
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && isMobileMenuOpen()) {
+    setMobileMenuState(false);
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 768 && isMobileMenuOpen()) {
+    setMobileMenuState(false);
+  }
+  updateScrollProgress();
+});
+
+setLanguage(getStoredLanguage(), { persist: false });
+setMobileMenuState(false);
+
+// =====================================================
+// PREMIUM SCROLL FEEDBACK
+// =====================================================
+function updateScrollProgress() {
+  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+
+  if (progressBar) {
+    progressBar.style.width = `${progress}%`;
+  }
+
+  document.documentElement.style.setProperty('--scroll-progress', `${progress}%`);
+}
+
+updateScrollProgress();
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+// =====================================================
+// REVEAL ANIMATIONS
+// =====================================================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+
+document.querySelectorAll('.reveal').forEach((element) => {
+  const rect = element.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.88) {
+    element.classList.add('active');
+  } else {
+    revealObserver.observe(element);
+  }
+});
+
+// =====================================================
+// ACTIVE NAV STATE
+// =====================================================
+function setActiveNavigation(sectionId) {
+  navigationLinks.forEach((link) => {
+    link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`);
+  });
+}
+
+const activeSections = ['services-ai', 'process', 'contact']
+  .map((id) => document.getElementById(id))
+  .filter(Boolean);
+
+if (activeSections.length) {
+  const activeSectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setActiveNavigation(entry.target.id);
+      }
+    });
+  }, { threshold: 0.45, rootMargin: '-20% 0px -45% 0px' });
+
+  activeSections.forEach((section) => activeSectionObserver.observe(section));
+  setActiveNavigation(activeSections[0].id);
+}
+
+// =====================================================
+// MAGNETIC CTA FEEL
+// =====================================================
+if (!prefersReducedMotion()) {
+  document.querySelectorAll('.magnetic-btn').forEach((button) => {
+    button.addEventListener('mousemove', (event) => {
+      const rect = button.getBoundingClientRect();
+      const moveX = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+      const moveY = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+      button.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+    });
+
+    button.addEventListener('mouseleave', () => {
+      button.style.transform = 'translate3d(0, 0, 0)';
+    });
+  });
+}
+
+// =====================================================
+// SMOOTH SCROLL BEHAVIOR
+// =====================================================
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      setMobileMenuState(false);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
